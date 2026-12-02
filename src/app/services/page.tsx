@@ -129,7 +129,10 @@ export default function ServicesPage() {
                 className="group flex flex-col rounded-3xl border border-amber-900/10 bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5"
               >
                 {/* Visual Banner (Clean AI Image, 0 text) */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-paper">
+                <Link
+                  href={`/services/${puja.slug}/`}
+                  className="block relative aspect-[16/10] overflow-hidden bg-paper"
+                >
                   <Image
                     src={puja.image}
                     alt={`${puja.shortTitle} Bangalore`}
@@ -146,13 +149,18 @@ export default function ServicesPage() {
                       <Star size={12} fill="currentColor" /> Shastriya Vidhi
                     </span>
                   </div>
-                </div>
+                </Link>
 
                 {/* Content */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <h2 className="font-serif text-2xl font-bold text-ink mb-2">
-                      {puja.shortTitle}
+                      <Link
+                        href={`/services/${puja.slug}/`}
+                        className="hover:text-saffron transition-colors"
+                      >
+                        {puja.shortTitle}
+                      </Link>
                     </h2>
                     <p className="text-xs sm:text-sm text-ink/75 leading-relaxed mb-4">
                       {puja.tagline}

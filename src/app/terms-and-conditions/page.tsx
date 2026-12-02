@@ -72,7 +72,14 @@ export default function TermsPage() {
           <div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-ink mb-3">5. Inquiries & Escalations</h2>
             <p className="text-ink/80 leading-relaxed text-sm sm:text-base">
-              For any clarifications regarding our service terms, please contact us at <strong>{phoneNumber}</strong> or email <strong>contact@northhindipandit.com</strong>.
+              For any clarifications regarding our service terms, please contact us at{' '}
+              <a href={`tel:${phoneNumber}`} className="font-bold text-saffron hover:underline">
+                {phoneNumber}
+              </a>{' '}
+              or email{' '}
+              <a href="mailto:contact@northhindipandit.com" className="font-bold text-saffron hover:underline">
+                contact@northhindipandit.com
+              </a>.
             </p>
           </div>
         </div>

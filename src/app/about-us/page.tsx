@@ -70,7 +70,12 @@ export default function AboutUsPage() {
                 <a href={`tel:${phoneNumber}`} className="cta-button cta-call text-sm px-6 py-3.5 shadow-md">
                   <Phone size={18} /> Call {phoneNumber}
                 </a>
-                <a href={getWhatsAppLink('About Us Inquiry')} className="cta-button cta-whatsapp text-sm px-6 py-3.5 shadow-md">
+                <a
+                  href={getWhatsAppLink('About Us Inquiry')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cta-button cta-whatsapp text-sm px-6 py-3.5 shadow-md"
+                >
                   <MessageCircle size={18} /> WhatsApp Booking
                 </a>
               </div>

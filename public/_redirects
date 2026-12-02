@@ -1,4 +1,0 @@
-# Cloudflare Pages redirects
-/services /services/ 301
-/contact-us /contact-us/ 301
-/services/:slug /services/:slug/ 301

@@ -85,7 +85,14 @@ export default function PrivacyPolicyPage() {
           <div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-ink mb-3">5. Contact Our Privacy Lead</h2>
             <p className="text-ink/80 leading-relaxed text-sm sm:text-base">
-              If you have questions regarding this Privacy Policy or wish to request removal of your booking details, please contact Pandit Nilesh Kumar Pandey directly at <strong>{phoneNumber}</strong> or via email at <strong>contact@northhindipandit.com</strong>.
+              If you have questions regarding this Privacy Policy or wish to request removal of your booking details, please contact Pandit Nilesh Kumar Pandey directly at{' '}
+              <a href={`tel:${phoneNumber}`} className="font-bold text-saffron hover:underline">
+                {phoneNumber}
+              </a>{' '}
+              or via email at{' '}
+              <a href="mailto:contact@northhindipandit.com" className="font-bold text-saffron hover:underline">
+                contact@northhindipandit.com
+              </a>.
             </p>
           </div>
         </div>

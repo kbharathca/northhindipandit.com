@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
   Facebook,
@@ -45,11 +45,36 @@ export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(true);
+  const servicesDropdownRef = useRef<HTMLDivElement>(null);
+  const hoverOpenedAtRef = useRef<number>(0);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        servicesDropdownRef.current &&
+        !servicesDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsServicesOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsServicesOpen(false);
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   useEffect(() => {
@@ -102,14 +127,30 @@ export function SiteHeader() {
 
             {/* Services Dropdown */}
             <div
+              ref={servicesDropdownRef}
               className="relative"
-              onMouseEnter={() => setIsServicesOpen(true)}
-              onMouseLeave={() => setIsServicesOpen(false)}
+              onMouseEnter={() => {
+                if (!isServicesOpen) {
+                  hoverOpenedAtRef.current = Date.now();
+                  setIsServicesOpen(true);
+                }
+              }}
+              onMouseLeave={() => {
+                hoverOpenedAtRef.current = 0;
+                setIsServicesOpen(false);
+              }}
             >
               <button
                 type="button"
-                onClick={() => setIsServicesOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors ${
+                onClick={() => {
+                  if (Date.now() - hoverOpenedAtRef.current < 450) {
+                    hoverOpenedAtRef.current = 0;
+                    setIsServicesOpen(true);
+                    return;
+                  }
+                  setIsServicesOpen((prev) => !prev);
+                }}
+                className={`inline-flex items-center gap-1.5 text-sm font-semibold cursor-pointer transition-colors ${
                   pathname.startsWith('/services') ? 'text-saffron font-bold' : 'text-ink/80 hover:text-saffron'
                 }`}
                 aria-expanded={isServicesOpen}
@@ -123,13 +164,13 @@ export function SiteHeader() {
 
               {isServicesOpen && (
                 <div className="absolute left-1/2 top-full z-[160] w-80 -translate-x-1/2 pt-2">
-                  <div className="rounded-2xl border border-ink/8 bg-white/98 p-3 shadow-xl backdrop-blur-xl">
+                  <div className="rounded-2xl border border-ink/8 bg-white/98 p-3 shadow-xl backdrop-blur-xl max-h-[70vh] overflow-y-auto overscroll-contain">
                     <Link
                       href="/services/"
                       onClick={() => setIsServicesOpen(false)}
-                      className="mb-2 flex items-center justify-between rounded-xl bg-paper px-3.5 py-2.5 text-xs font-bold text-ink hover:text-saffron transition-colors"
+                      className="mb-2 flex items-center justify-between rounded-xl bg-paper px-3.5 py-2.5 text-xs font-bold text-ink hover:text-saffron transition-colors sticky top-0 z-10 shadow-2xs"
                     >
-                      <span>View All 15 Puja Services</span>
+                      <span>View All {pujas.length} Puja Services</span>
                       <Sparkles size={14} className="text-saffron" />
                     </Link>
                     <div className="grid gap-1">
@@ -208,7 +249,7 @@ export function SiteHeader() {
 
             <button
               type="button"
-              className="p-2 text-ink hover:text-saffron rounded-lg transition-colors"
+              className="p-2 text-ink hover:text-saffron rounded-lg transition-colors cursor-pointer"
               onClick={() => setIsMenuOpen((prev) => !prev)}
               aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isMenuOpen}
@@ -251,7 +292,7 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={() => setIsMenuOpen(false)}
-                className="p-2 rounded-full hover:bg-ink/5 text-ink/70"
+                className="p-2 rounded-full hover:bg-ink/5 text-ink/70 cursor-pointer"
                 aria-label="Close menu"
               >
                 <X size={22} />
@@ -320,7 +361,7 @@ export function SiteHeader() {
                 <button
                   type="button"
                   onClick={() => setIsMobileServicesOpen((prev) => !prev)}
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-paper/70 text-sm font-bold text-ink"
+                  className="w-full flex items-center justify-between p-3 rounded-xl bg-paper/70 text-sm font-bold text-ink cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
                     <ScrollText size={18} className="text-saffron" />

@@ -66,7 +66,11 @@ export default function RefundPolicyPage() {
           <div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-ink mb-3">4. How to Request Rescheduling or Cancellation</h2>
             <p className="text-ink/80 leading-relaxed text-sm sm:text-base">
-              Simply reach out to us via direct phone call or WhatsApp at <strong>{phoneNumber}</strong> with your booking details. We will assist you promptly with maximum flexibility.
+              Simply reach out to us via direct phone call or WhatsApp at{' '}
+              <a href={`tel:${phoneNumber}`} className="font-bold text-saffron hover:underline">
+                {phoneNumber}
+              </a>{' '}
+              with your booking details. We will assist you promptly with maximum flexibility.
             </p>
           </div>
         </div>

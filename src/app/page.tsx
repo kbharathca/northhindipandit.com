@@ -247,7 +247,7 @@ export default function HomePage() {
           {/* 5 Highlights Strip with Devotional Accents */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {[
-              { icon: <Star className="text-amber-500" size={20} />, title: '8 Major Pujas', desc: 'Home & Office Visits' },
+              { icon: <Star className="text-amber-500" size={20} />, title: `${pujas.length} Major Pujas`, desc: 'Home & Office Visits' },
               { icon: <BookOpen className="text-saffron" size={20} />, title: 'Vedic Shastriya Vidhi', desc: 'Sanskrit & Hindi' },
               { icon: <CalendarCheck className="text-emerald-600" size={20} />, title: 'Shubh Muhurat', desc: 'Same-Day Guidance' },
               { icon: <Clock className="text-ink" size={20} />, title: '100% Punctual', desc: 'Arrives On Time' },
@@ -291,7 +291,10 @@ export default function HomePage() {
                 className="group flex flex-col rounded-3xl border border-amber-900/10 bg-white overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1.5"
               >
                 {/* Image Card (Zero text burned in) */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-paper">
+                <Link
+                  href={`/services/${puja.slug}/`}
+                  className="block relative aspect-[16/10] overflow-hidden bg-paper"
+                >
                   <Image
                     src={puja.image}
                     alt={`${puja.shortTitle} in Bangalore`}
@@ -308,13 +311,18 @@ export default function HomePage() {
                       Vedic Vidhi
                     </span>
                   </div>
-                </div>
+                </Link>
 
                 {/* Content */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">
-                      {puja.shortTitle}
+                      <Link
+                        href={`/services/${puja.slug}/`}
+                        className="hover:text-saffron transition-colors"
+                      >
+                        {puja.shortTitle}
+                      </Link>
                     </h3>
                     <p className="text-xs sm:text-sm text-ink/70 leading-relaxed mb-5 line-clamp-3">
                       {puja.tagline}
@@ -362,7 +370,7 @@ export default function HomePage() {
               className="cta-button cta-saffron text-sm sm:text-base px-8 py-4 shadow-md"
             >
               <Sparkles size={18} />
-              <span>View All 18 Puja Services Overview</span>
+              <span>View All {pujas.length} Puja Services Overview</span>
             </Link>
           </div>
         </div>
@@ -561,7 +569,11 @@ export default function HomePage() {
             ))}
           </div>
           <p className="text-xs sm:text-sm text-ink/70">
-            Need pandit ji in another area? Call <strong>{phoneNumber}</strong> for immediate route confirmation.
+            Need pandit ji in another area? Call{' '}
+            <a href={`tel:${phoneNumber}`} className="font-bold text-saffron hover:underline">
+              {phoneNumber}
+            </a>{' '}
+            for immediate route confirmation.
           </p>
         </div>
       </section>
@@ -590,7 +602,7 @@ export default function HomePage() {
               >
                 <button
                   type="button"
-                  className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left font-bold text-sm sm:text-base text-ink hover:text-saffron transition-colors"
+                  className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left font-bold text-sm sm:text-base text-ink hover:text-saffron transition-colors cursor-pointer"
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                   aria-expanded={openFaq === index}
                 >

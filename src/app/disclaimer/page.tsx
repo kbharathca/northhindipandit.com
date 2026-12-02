@@ -75,7 +75,10 @@ export default function DisclaimerPage() {
           <div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-ink mb-3">4. Questions & Direct Contact</h2>
             <p className="text-ink/80 leading-relaxed text-sm sm:text-base">
-              If you have any questions regarding the traditional vidhi, chanting process, or guidelines of any ceremony, please speak directly with Pandit Nilesh Kumar Pandey at <strong>{phoneNumber}</strong>.
+              If you have any questions regarding the traditional vidhi, chanting process, or guidelines of any ceremony, please speak directly with Pandit Nilesh Kumar Pandey at{' '}
+              <a href={`tel:${phoneNumber}`} className="font-bold text-saffron hover:underline">
+                {phoneNumber}
+              </a>.
             </p>
           </div>
         </div>

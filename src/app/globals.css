@@ -99,7 +99,7 @@
 
   /* High Converting Call to Action Buttons */
   .cta-button {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full font-bold tracking-[0.03em] transition-all duration-300 text-center select-none active:scale-95;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full font-bold tracking-[0.03em] transition-all duration-300 text-center select-none cursor-pointer active:scale-95;
     box-shadow: 0 10px 25px -5px rgba(28, 23, 15, 0.15);
   }
 
@@ -199,8 +199,11 @@
 
   .mobile-drawer-sheet {
     position: fixed;
-    inset-y: 0;
+    top: 0;
+    bottom: 0;
     right: 0;
+    height: 100vh;
+    height: 100dvh;
     width: 100%;
     max-width: 22rem;
     z-index: 160;
@@ -209,7 +212,18 @@
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     animation: slideLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 

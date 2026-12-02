@@ -39,7 +39,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link href="/services/" className="hover:text-saffron transition-colors">
-                  All Puja Services (8)
+                  All Puja Services ({pujas.length})
                 </Link>
               </li>
               <li>
